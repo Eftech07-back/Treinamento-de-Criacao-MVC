@@ -4,6 +4,7 @@ namespace core;
 
 use app\classes\Uri;
 use app\exceptions\ControllerNotExistException;
+
 class Controller
 {
     private $namespace;
@@ -17,7 +18,7 @@ class Controller
 
     public function __construct()
     {
-        $this->uri = uri::uri();
+        $this->uri = Uri::uri();
     }
     private function ishome()
     {
@@ -37,8 +38,23 @@ class Controller
     private function controllerNotHome()
     {
 
-        return ($this->uri === "/projetoenzo/public/");
+        dd();
     }
+    private function getControllerNotHome()
+    {
+        $uriClean = trim($this->uri, '/');
+
+        if (substr_count($this->uri, "/") > 1) {
+            $parts = explode('/', $uriClean);
+
+            $controllerName = isset($parts[0]) ? $parts[0] : '';
+        } else {
+            $controllerName = $uriClean;
+        }
+
+        return ucfirst($controllerName) . "Controller";
+    }
+
     private function controllerHome()
     {
         if (!$this->controllerExist('Homecontroller')) {
@@ -62,6 +78,7 @@ class Controller
     }
     private function instantiateController()
     {
+
         $controller = $this->namespace . "\\" . $this->controller;
         return new $controller;
     }

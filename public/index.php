@@ -4,7 +4,13 @@ require '../bootstrap.php';
 use app\classes\Uri;
 
 
+
 use core\Controller;
+
+//dd(app\classes\Uri::uri());
+
+
+
 
 try{
 
