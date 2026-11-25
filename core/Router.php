@@ -3,6 +3,7 @@
 namespace Core;
 
 class Router {
+   //função para tratamento de excessões
     public function run() {
         $url = $_GET['url'] ?? '';
         
