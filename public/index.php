@@ -1,31 +1,24 @@
 <?php
 require '../bootstrap.php';
-
+require __DIR__ . '/../vendor/autoload.php';
 use app\classes\Uri;
-
-
-
 use core\Controller;
+use Core\Router;
 
 //dd(app\classes\Uri::uri());
-
-
-
-
-try{
+/*
+try {
 
     $controller = new Controller;
     $load_result = $controller->load();
     dd($load_result);
-    
-} catch (Exception$e){
-    
-dd($e->getMessage());
+} catch (Exception $e) {
 
-
+    dd($e->getMessage());
 }
-
-
+    */
+$router = new Router();
+$router -> run();
 //$method = new Method;
 //$method ->$getmethod();
 
