@@ -17,19 +17,10 @@
 
     <body>
         <header>
-            <!-- place navbar here -->
         </header>
         <main>
-<?php
-// busca no array para listagem de usuários simulada
-foreach ($users as $user):?>
 
-<ul>
-<li> <?= $user['Nome'] . ' '  . $user['Sobrenome' ]; ?>  </li>
 
-</ul>
-
-<?php endforeach;?>
 
 
         </main>

@@ -4,7 +4,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use app\classes\Uri;
 use core\Controller;
 use Core\Router;
-
+require  '../config.php';
 //dd(app\classes\Uri::uri());
 /*
 try {

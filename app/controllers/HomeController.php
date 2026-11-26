@@ -1,14 +1,41 @@
-<?php 
+<?php
 namespace App\Controllers;
 use App\Models\User;
-class HomeController{
+use Dotenv\Dotenv;
+require_once __DIR__ . '/../../config.php';
+class HomeController
+{
+    // Função para instanciar os usuários na variável users
+    public function index(): void
+    {
+$apiKey = $_ENV['API_FUTEBOL_KEY'];
+        $url = 'https://api.api-futebol.com.br/v1/campeonatos';
 
-//função para instanciar os usuários na variável users
-public function index():void{
-$modelUser = new User ();
- $users = $modelUser -> getAllUsers();
+        $ch = curl_init($url);
 
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER => [
+                "Authorization: Bearer {$apiKey}",
+                "Content-Type: application/json",
+                "Accept: application/json"
+            ]
+        ]);
 
+        $response = curl_exec($ch);
 
-require __DIR__ . '/../views/home.php';}
+        if (curl_errno($ch)) {
+            echo 'Erro na requisição: ' . curl_error($ch);
+        } else {
+            $dados = json_decode($response, true);
+            echo '<pre>';
+            print_r($dados);
+            echo '</pre>';
+        }
+
+        curl_close($ch);
+
+        require __DIR__ . '/../views/home.php';
+    }
 }
+?>

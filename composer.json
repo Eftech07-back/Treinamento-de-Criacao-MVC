@@ -8,5 +8,8 @@
 
         }
     },
-    "require": {}
+    "require": {
+        "vlucas/phpdotenv": "^5.8",
+        "guzzlehttp/guzzle": "^8.6"
+    }
 }
