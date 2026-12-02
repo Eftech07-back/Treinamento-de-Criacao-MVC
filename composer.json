@@ -1,15 +1,14 @@
 {
-    "name": "dig.enzosoares/projetoenzo",
-    "autoload": {
-        "psr-4": {
-            "DigEnzosoares\\Projetoenzo\\": "src/",
-             "App\\": "app/",
-            "Core\\": "core/"
-
-        }
-    },
-    "require": {
-        "vlucas/phpdotenv": "^5.8",
-        "guzzlehttp/guzzle": "^8.6"
+  "name": "dig.enzosoares/projetoenzo",
+  "autoload": {
+    "psr-4": {
+      "DigEnzosoares\\Projetoenzo\\": "src/",
+      "App\\": "app/",
+      "Core\\": "core/"
     }
+  },
+  "require": {
+    "vlucas/phpdotenv": "^5.8",
+    "guzzlehttp/guzzle": "^8.6"
+  }
 }
