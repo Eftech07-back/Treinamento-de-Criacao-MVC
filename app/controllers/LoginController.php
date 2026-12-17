@@ -5,14 +5,26 @@ namespace App\Controllers;
 use PDO;
 use PDOException;
 use App\Models\Conn;
-
-
+use App\Validators\ValidateForm; // Importando a classe de validação
 
 class LoginController
 {
     public function index(): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // 1. Instancia o validador e verifica os dados do $_POST
+            $validator = new ValidateForm();
+            $erros = $validator->validate($_POST);
+
+            // 2. Se houver erros, avisa o usuário e para a execução antes do banco
+            if (!empty($erros)) {
+                $primeiroErro = reset($erros);
+                print "<script>alert('$primeiroErro')</script>";
+                print "<script>history.back()</script>";
+                exit;
+            }
+
+            // 3. Se passou na validação, segue para o banco de dados
             $conn = Conn::getConnection();
 
             $nome = $_POST['Nome_Usuário'] ?? '';
@@ -37,7 +49,7 @@ class LoginController
                 }
             } catch (PDOException $e) {
                 print "<script>alert('Não foi possível executar seu cadastro, tente novamente')</script>";
-                print "<script>location.href='login.php</script>";
+                print "<script>location.href='login.php'</script>";
                 exit;
             }
         }

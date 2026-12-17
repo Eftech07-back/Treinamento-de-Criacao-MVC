@@ -7,7 +7,7 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
 
-    <title>CRUD</title>
+    <title>Login</title>
 
 
 </head>
@@ -30,34 +30,36 @@
         </div>
     </nav>
     <div class="container">
- <h1>Bem vindo!</h1>
-<h2> efetue o login a seguir </h2>
-   <div class="container mt-5"> <h1 class="mb-4">Criar Novo Usuário</h1> <form action="" method="POST">
-            <input type="hidden" name="acao" value="cadastrar">
+        <h1>Bem vindo!</h1>
+        <h2> Efetue o login a seguir </h2>
+        <div class="container mt-5">
+            <h1 class="mb-4">Criar Novo Usuário</h1>
+            <form action="" method="POST">
+                <input type="hidden" name="acao" value="cadastrar">
 
-            <div class="form-group mb-3"> <label for="nome">Nome</label>
-                <input type="text" id="Nome_Usuário" name="Nome_Usuário" class="form-control" required>
-            </div>
+                <div class="form-group mb-3"> <label for="nome">Nome</label>
+                    <input type="text" id="Nome_Usuário" name="Nome_Usuário" class="form-control" required>
+                </div>
 
-            <div class="form-group mb-3">
-                <label for="email">Email</label>
-                <input type="email" id="Email" name="Email" class="form-control" required>
-            </div>
+                <div class="form-group mb-3">
+                    <label for="email">Email</label>
+                    <input type="email" id="Email" name="Email" class="form-control" required>
+                </div>
 
-            <div class="form-group mb-3">
-                <label for="senha">Senha</label>
-                <input type="password" id="Senha" name="Senha" class="form-control" minlength="6" required>
-            </div>
+                <div class="form-group mb-3">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="Senha" name="Senha" class="form-control" minlength="6" required>
+                </div>
 
-            <div class="form-group mb-3">
-                <label for="data_nasc">Data de Nascimento</label>
-                <input type="date" id="data_nasc" name="data_nasc" class="form-control" required>
-            </div>
-            <div class="mb-3">
-                <button type="submit" class="btn btn-success">Cadastrar</button>
-            </div>
-        </form>
-    </div>
+                <div class="form-group mb-3">
+                    <label for="data_nasc">Data de Nascimento</label>
+                    <input type="date" id="data_nasc" name="data_nasc" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-success">Cadastrar</button>
+                </div>
+            </form>
+        </div>
 
 </body>
 
