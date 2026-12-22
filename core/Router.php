@@ -5,7 +5,9 @@ namespace Core;
 class Router {
    //função para tratamento de excessões
     public function run() {
-        $url = $_GET['url'] ?? '';
+        $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+        $url = $_GET['url'] ?? trim($path, '/');
+        $url = $url !== '' ? $url : 'home';
         
         // Remove "projetoenzo/" ou "public/" caso o servidor envie o nome da pasta
         $url = preg_replace('#^(projetoenzo|public)/?#i', '', trim($url, '/'));

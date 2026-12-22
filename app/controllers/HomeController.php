@@ -2,9 +2,6 @@
 
 namespace App\Controllers;
 
-use App\Models\User;
-use Dotenv\Dotenv;
-
 class HomeController
 {
     // Função para instanciar os usuários na variável users
@@ -24,18 +21,15 @@ class HomeController
             ]
         ]);
 
+        $dados = [];
         $response = curl_exec($ch);
 
-        if (curl_errno($ch)) {
-            echo 'Erro na requisição: ' . curl_error($ch);
-        } else {
-            $dados = json_decode($response, true);
-            echo '<pre>';
-            print_r($dados);
-            echo '</pre>';
+        if (!curl_errno($ch)) {
+            $resultado = json_decode($response, true);
+            if (is_array($resultado)) {
+                $dados = $resultado;
+            }
         }
-
-        curl_close($ch);
 
         require __DIR__ . '/../views/home.php';
     }

@@ -1,13 +1,10 @@
 <?php
 namespace App\Controllers;
-use App\Models\User;
-use Dotenv\Dotenv;
 class ArtilhariaController
 {
-    // Função para instanciar os usuários na variável users
-    public function index(): array
+    public function index(): void
     {
-$apiKey = $_ENV['API_FUTEBOL_KEY'];
+        $apiKey = $_ENV['API_FUTEBOL_KEY'];
         $url = 'https://api.api-futebol.com.br/v1/campeonatos/10/artilharia';
 
         $ch = curl_init($url);
@@ -21,19 +18,15 @@ $apiKey = $_ENV['API_FUTEBOL_KEY'];
             ]
         ]);
 
+        $dados = [];
         $response = curl_exec($ch);
 
-        if (curl_errno($ch)) {
-            echo 'Erro na requisição: ' . curl_error($ch);
-        } else {
-            $dados = json_decode($response, true);
-            echo '<pre>';
-            print_r($dados);
-            return ($dados);
-            echo '</pre>';
+        if (!curl_errno($ch)) {
+            $resultado = json_decode($response, true);
+            if (is_array($resultado)) {
+                $dados = $resultado;
+            }
         }
-
-        curl_close($ch);
 
         require __DIR__ . '/../views/artilharia.php';
     }
